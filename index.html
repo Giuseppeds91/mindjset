@@ -86,7 +86,7 @@
       margin-bottom:40px;
       clip-path: inset(30% 0 30% 0);
       filter:drop-shadow(0 0 30px rgba(255,0,0,.25));
-      animation:breath 2.4s ease-in-out infinite;
+      animation:none;
     }
 
     @keyframes breath{
@@ -547,7 +547,7 @@
       font-weight:800;
       letter-spacing:.18em;
       text-transform:uppercase;
-      animation:liveBlinkMindjset 1.2s ease-in-out infinite;
+      animation:none;
       box-shadow:0 0 16px rgba(255,42,42,.16);
     }
 
@@ -556,7 +556,7 @@
       border:1px solid rgba(255,255,255,.34);
       color:#fff;
       box-shadow:0 0 16px rgba(255,255,255,.16);
-      animation:soonBlinkMindjset 1.2s ease-in-out infinite;
+      animation:none;
     }
 
     @keyframes liveBlinkMindjset{
@@ -685,7 +685,7 @@
     }
 
     .ticket-blink{
-  animation:ticketBlinkMindjset 1.05s ease-in-out infinite;
+  animation:none;
 }
 
 @keyframes ticketBlinkMindjset{
@@ -712,7 +712,7 @@
 }
 
 .ticket-link-soft.ticket-blink{
-  animation:softTicketBlinkMindjset 1.05s ease-in-out infinite;
+  animation:none;
 }
 
 @keyframes softTicketBlinkMindjset{
@@ -743,11 +743,11 @@
 
     /* Luxury soft glow - Get Ticket (menu + box o) */
     .btn-ticket.luxury-glow{
-      animation:luxuryGlowSolid 3s ease-in-out infinite;
+      animation:none;
     }
 
     .ticket-link-soft.luxury-glow{
-      animation:luxuryGlowSoft 3s ease-in-out infinite;
+      animation:none;
     }
 
     @keyframes luxuryGlowSolid{
@@ -785,7 +785,7 @@
       color:#fff;
       font-weight:700;
       letter-spacing:.28em;
-      animation:liveSoftPulse 3.2s ease-in-out infinite;
+      animation:none;
     }
 
     @keyframes liveSoftPulse{
@@ -1368,7 +1368,7 @@
           <a href="javascript:void(0)" class="nav-link" id="contact-toggle">Contact</a>
         </nav>
 
-        <a href="https://www.eventbrite.com/e/mindjset-x-the-bizarre-match-tickets-2003451560549?aff=oddtdtcreator" target="_blank" rel="noopener noreferrer" class="btn-ticket nav-ticket ticket-blink">Get Ticket</a>
+        <button type="button" class="btn-ticket nav-ticket" data-modal="next-events">Stay Connected</button>
       </div>
     </div>
 
@@ -1435,7 +1435,7 @@
               <div class="event-city-row">
                 <div class="event-city">MILANO</div>
               </div>
-              <div class="event-status event-live">LIVE!</div>
+              <div class="event-status">The Night Has Ended</div>
 
               <div class="event-body">
                 <div class="event-date">Friday 23 October 2026</div>
@@ -1444,7 +1444,7 @@
             </div>
 
             <div class="event-actions">
-              <a href="https://www.eventbrite.com/e/mindjset-x-the-bizarre-match-tickets-2003451560549?aff=oddtdtcreator" target="_blank" rel="noopener noreferrer" class="ticket-link ticket-link-soft luxury-glow">Get Ticket</a>
+              <button type="button" class="ticket-link ticket-link-soft" data-modal="milano-recap">Unlock Recap</button>
             </div>
           </article>
         </div>
@@ -1553,15 +1553,15 @@
     const modalContent = {
       "next-events": {
         kicker: "Mindjset",
-        title: "Get Ticket",
-        text: "Tickets for the Milano event will be available to purchase soon.",
-        footer: "Stay close"
+        title: "Stay Connected",
+        text: "New events are coming soon. Stay connected for the next Mindjset night.",
+        footer: "More nights. More cities."
       },
-      "milano-ticket": {
+      "milano-recap": {
         kicker: "Milano",
-        title: "Get Ticket",
-        text: "Available soon, stay connected.",
-        footer: "Stay tuned for the drop"
+        title: "Milano Recap",
+        text: "Photos from our Milano night will be online soon. Stay connected to relive the moments.",
+        footer: "Your memories are coming soon"
       },
       "portofino-recap": {
         kicker: "Portofino",
