@@ -1313,6 +1313,59 @@
     }
   
 
+
+    /* Season 2027 / archive 2026 */
+    .events-2027{padding:42px 0 64px; scroll-margin-top:20px;}
+    .season-title{font-size:clamp(32px,5vw,64px); font-weight:800; letter-spacing:-.06em; line-height:1; margin-bottom:24px;}
+    .featured-list{grid-template-columns:minmax(0,1fr);}
+    .featured-list .event-card.featured{grid-column:1 / -1; min-height:380px; height:auto; padding:clamp(24px,4vw,48px);}
+    .featured-list .event-city{font-size:clamp(30px,6vw,76px); overflow-wrap:anywhere;}
+    .featured-list .event-date{font-size:clamp(16px,2vw,22px);}
+    .featured-list .event-location{font-size:16px;}
+    .next-event-badge{animation:nextEventPulse 3s ease-in-out infinite;}
+    @keyframes nextEventPulse{
+      0%,100%{opacity:.82;box-shadow:0 0 10px rgba(255,42,42,.12);}
+      50%{opacity:1;box-shadow:0 0 20px rgba(255,42,42,.30);}
+    }
+    .events-2026{padding:36px 0 max(120px,var(--nav-clearance,190px));}
+    .events-2026 .season-title{font-size:clamp(26px,3vw,40px);color:var(--muted);}
+    .events-2026 .events-list{grid-template-columns:repeat(4,minmax(0,1fr));}
+    .events-2026 .event-city{overflow-wrap:anywhere;}
+    .events .event-actions > *{max-width:100%;}
+    @media(max-width:1080px){.events-2026 .events-list{grid-template-columns:repeat(2,minmax(0,1fr));}}
+    @media(max-width:600px){
+      .events-2027{padding:26px 0 44px;}
+      .featured-list .event-card.featured{min-height:300px;padding:24px;}
+      .events-2026 .events-list{grid-template-columns:minmax(0,1fr);}
+      .events-2026{padding-top:24px;}
+      .events .event-actions > *{width:100%;}
+    }
+    @media(prefers-reduced-motion:reduce){.next-event-badge{animation:none;}}
+
+
+    /* Minimal archive list — desktop and mobile */
+    .archive-list{border-top:1px solid var(--line);}
+    .archive-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px;padding:24px 0;border-bottom:1px solid var(--line);}
+    .archive-row .event-top{gap:6px;min-width:0;}
+    .archive-row .event-city-row{min-height:0;}
+    .archive-row .event-city{font-size:clamp(20px,2.4vw,32px);color:rgba(255,255,255,.88);}
+    .archive-row .event-body{margin:0;gap:4px;}
+    .archive-row .event-date{font-size:14px;font-weight:500;color:var(--muted);}
+    .archive-row .event-location{font-size:13px;overflow-wrap:anywhere;}
+    .archive-row .event-actions{margin:0;}
+    .archive-row .event-actions .ticket-link{width:auto;min-height:44px;padding:0 4px;background:transparent;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;color:rgba(255,255,255,.82);white-space:nowrap;letter-spacing:.10em;}
+    .archive-row .ticket-link::after{content:"↗";margin-left:8px;font-size:15px;}
+    .archive-row .event-actions .ticket-link:hover{background:transparent;color:#fff;}
+    .archive-row .ticket-link:focus-visible{outline:1px solid #fff;outline-offset:3px;}
+    @media(max-width:600px){
+      .archive-row{gap:12px;padding:20px 0;}
+      .archive-row .event-city{font-size:20px;}
+      .archive-row .event-date,.archive-row .event-location{font-size:12px;}
+      .archive-row .event-actions .ticket-link{font-size:9px;letter-spacing:.06em;}
+      .archive-row .ticket-link::after{margin-left:4px;font-size:12px;}
+    }
+    @media(max-width:340px){.archive-row{gap:8px;}.archive-row .event-city{font-size:18px;}.archive-row .event-actions .ticket-link{font-size:8px;}}
+
 </style>
 </head>
 
@@ -1363,7 +1416,7 @@
     <div class="bottom-nav-wrap">
       <div class="bottom-nav">
         <nav class="bottom-menu">
-          <a href="#portofino-event" class="nav-link">Events</a>
+          <a href="#events" class="nav-link">Events</a>
           <a href="unlock-recap.html" class="nav-link">Gallery</a>
           <a href="javascript:void(0)" class="nav-link" id="contact-toggle">Contact</a>
         </nav>
@@ -1372,16 +1425,39 @@
       </div>
     </div>
 
-    <section class="events" id="events">
+    <section class="events events-2027" id="events" aria-labelledby="heading-2027">
       <div class="container">
-        <div class="events-list">
+        <h2 class="season-title" id="heading-2027">2027</h2>
+        <div class="events-list featured-list">
+          <article class="event-card featured" id="courmayeur-event">
+            <div class="event-top">
+              <div class="event-city-row">
+                <div class="event-city">Courmayeur</div>
+                <span class="live-badge next-event-badge">Next Event</span>
+              </div>
+              <div class="event-body">
+                <div class="event-date">Saturday 2 January 2027</div>
+                <div class="event-location">Location to be announced</div>
+              </div>
+            </div>
+            <div class="event-actions">
+              <button type="button" class="btn-ticket" data-modal="next-events">Stay Connected</button>
+            </div>
+          </article>
+        </div>
+        <div class="upcoming-notice">NEXT CITY DROPPING SOON</div>
+      </div>
+    </section>
 
-          <article class="event-card past-event">
+    <section class="events events-2026" id="events-2026" aria-labelledby="heading-2026">
+      <div class="container">
+        <h2 class="season-title" id="heading-2026">2026</h2>
+        <div class="archive-list">
+          <article class="archive-row">
             <div class="event-top">
               <div class="event-city-row">
                 <div class="event-city">Roma</div>
               </div>
-              <div class="event-status">The Night Has Ended</div>
 
               <div class="event-body">
                 <div class="event-date">Saturday 25 April 2026</div>
@@ -1394,12 +1470,11 @@
             </div>
           </article>
 
-          <article class="event-card past-event" id="barcelona-event">
+          <article class="archive-row" id="barcelona-event">
             <div class="event-top">
               <div class="event-city-row">
                 <div class="event-city">Barcelona</div>
               </div>
-              <div class="event-status">The Night Has Ended</div>
 
               <div class="event-body">
                 <div class="event-date">Saturday 23 May 2026</div>
@@ -1412,12 +1487,11 @@
             </div>
           </article>
 
-          <article class="event-card past-event" id="portofino-event">
+          <article class="archive-row" id="portofino-event">
             <div class="event-top">
               <div class="event-city-row">
                 <div class="event-city">Portofino</div>
               </div>
-              <div class="event-status">The Night Has Ended</div>
 
               <div class="event-body">
                 <div class="event-date">Friday 19 June 2026</div>
@@ -1430,12 +1504,11 @@
             </div>
           </article>
 
-          <article class="event-card past-event" id="milano-event">
+          <article class="archive-row" id="milano-event">
             <div class="event-top">
               <div class="event-city-row">
                 <div class="event-city">MILANO</div>
               </div>
-              <div class="event-status">The Night Has Ended</div>
 
               <div class="event-body">
                 <div class="event-date">Friday 23 October 2026</div>
@@ -1447,10 +1520,6 @@
               <button type="button" class="ticket-link ticket-link-soft" data-modal="milano-recap">Unlock Recap</button>
             </div>
           </article>
-        </div>
-
-        <div class="upcoming-notice">
-          NEXT CITY DROPPING SOON
         </div>
       </div>
     </section>
@@ -1554,7 +1623,7 @@
       "next-events": {
         kicker: "Mindjset",
         title: "Stay Connected",
-        text: "New events are coming soon. Stay connected for the next Mindjset night.",
+        text: "Mindjset returns in Courmayeur on Saturday 2 January 2027. Location and ticket details to be announced. Stay connected for the next drop.",
         footer: "More nights. More cities."
       },
       "milano-recap": {
@@ -1616,26 +1685,27 @@
     });
 
 
-    const eventsNavLink = document.querySelector('a.nav-link[href="#portofino-event"]');
-    const portofinoEventCard = document.getElementById("portofino-event");
-    const milanoEventCard = document.getElementById("milano-event");
+    const eventsNavLink = document.querySelector('a.nav-link[href="#events"]');
+    const eventsSection = document.getElementById("events");
+    const bottomNavWrap = document.querySelector(".bottom-nav-wrap");
 
-    if(eventsNavLink && portofinoEventCard){
+    function updateNavClearance(){
+      if(!bottomNavWrap) return;
+      const clearance = Math.ceil(window.innerHeight - bottomNavWrap.getBoundingClientRect().top + 24);
+      document.documentElement.style.setProperty("--nav-clearance", clearance + "px");
+    }
+    updateNavClearance();
+    window.addEventListener("resize", updateNavClearance);
+    if("ResizeObserver" in window && bottomNavWrap){
+      new ResizeObserver(updateNavClearance).observe(bottomNavWrap);
+    }
+
+    if(eventsNavLink && eventsSection){
       eventsNavLink.addEventListener("click", function(e){
         e.preventDefault();
         closeContactPanel();
         closeInfoModal();
-
-        const isMobile = window.innerWidth <= 820;
-        const targetCard = (isMobile && milanoEventCard) ? milanoEventCard : portofinoEventCard;
-
-        const navOffset = isMobile ? 160 : 110;
-        const targetTop = targetCard.getBoundingClientRect().top + window.pageYOffset - navOffset;
-
-        window.scrollTo({
-          top: targetTop,
-          behavior: "smooth"
-        });
+        eventsSection.scrollIntoView({behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block:"start"});
       });
     }
 
