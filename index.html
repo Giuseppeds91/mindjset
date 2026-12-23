@@ -1443,9 +1443,20 @@
 
     /* Courmayeur — white pulse, matched CTAs and seamless photo edges */
     #courmayeur-event .event-city-row{
-      flex-direction:row;
-      align-items:center;
+      flex-direction:column;
+      align-items:flex-start;
       gap:14px;
+    }
+    #courmayeur-event .courmayeur-live-label{
+      display:inline-flex;
+      align-items:center;
+      gap:9px;
+      color:rgba(255,255,255,.86);
+      font-size:10px;
+      font-weight:600;
+      letter-spacing:.24em;
+      line-height:1.4;
+      text-transform:uppercase;
     }
     #courmayeur-event .courmayeur-live-dot{
       display:inline-block;
@@ -1559,8 +1570,8 @@
             <div class="courmayeur-party">
             <div class="event-top">
               <div class="event-city-row">
+                <span class="courmayeur-live-label"><span class="courmayeur-live-dot" aria-hidden="true"></span>Next Stop</span>
                 <div class="event-city">Courmayeur</div>
-                <span class="courmayeur-live-dot" aria-hidden="true"></span>
               </div>
               <div class="event-body">
                 <div class="event-date">Saturday 2 January 2027</div>
