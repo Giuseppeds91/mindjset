@@ -1440,6 +1440,58 @@
     }
     @media(prefers-reduced-motion:reduce){.dinner-cta{animation:none;transition:none;}}
 
+
+    /* Courmayeur — white pulse, matched CTAs and seamless photo edges */
+    #courmayeur-event .event-city-row{
+      flex-direction:row;
+      align-items:center;
+      gap:14px;
+    }
+    #courmayeur-event .courmayeur-live-dot{
+      display:inline-block;
+      width:7px;
+      height:7px;
+      flex:0 0 7px;
+      border-radius:50%;
+      background:#fff;
+      animation:courmayeurWhitePulse 3s ease-in-out infinite;
+    }
+    @keyframes courmayeurWhitePulse{
+      0%,100%{opacity:.55;box-shadow:0 0 4px rgba(255,255,255,.15);}
+      50%{opacity:1;box-shadow:0 0 12px rgba(255,255,255,.65);}
+    }
+    #courmayeur-event .event-actions .premium-ticket,
+    #courmayeur-event .dinner-cta{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      width:190px;
+      min-width:0;
+      max-width:100%;
+      height:44px;
+      min-height:44px;
+      padding:0 14px;
+      box-sizing:border-box;
+      font-size:11px;
+      font-weight:650;
+      letter-spacing:.095em;
+      white-space:nowrap;
+      border-radius:999px;
+    }
+    #courmayeur-event .dinner-banner{
+      background:transparent;
+    }
+    #courmayeur-event .dinner-banner img,
+    #courmayeur-event .dinner-banner::before{
+      -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 13%,#000 88%,transparent 100%),linear-gradient(to right,transparent 0%,#000 6%,#000 94%,transparent 100%);
+      -webkit-mask-composite:source-in;
+      mask-image:linear-gradient(to bottom,transparent 0%,#000 13%,#000 88%,transparent 100%),linear-gradient(to right,transparent 0%,#000 6%,#000 94%,transparent 100%);
+      mask-composite:intersect;
+    }
+    @media(prefers-reduced-motion:reduce){
+      #courmayeur-event .courmayeur-live-dot{animation:none;opacity:1;}
+    }
+
 </style>
 </head>
 
@@ -1508,7 +1560,7 @@
             <div class="event-top">
               <div class="event-city-row">
                 <div class="event-city">Courmayeur</div>
-                <span class="next-event-badge">Party Tickets Now Live</span>
+                <span class="courmayeur-live-dot" aria-hidden="true"></span>
               </div>
               <div class="event-body">
                 <div class="event-date">Saturday 2 January 2027</div>
@@ -1520,11 +1572,11 @@
               <p class="party-clarifier">Party access only. For dinner, request access below.</p>
             </div>
             </div>
-            <a class="dinner-banner" href="dinner.html" aria-label="Courmayeur — The Dinner Experience. Request dinner access">
+            <a class="dinner-banner" href="dinner.html" aria-label="Courmayeur — The Mindjset Table. Request dinner access">
               <img src="dinner-courmayeur.webp" width="1440" height="811" alt="" loading="lazy" decoding="async">
               <span class="dinner-copy">
                 <span class="dinner-city">COURMAYEUR</span>
-                <span class="dinner-title">The Dinner Experience</span>
+                <span class="dinner-title">The Mindjset Table</span>
                 <span class="dinner-cta">Request dinner access</span>
               </span>
             </a>
