@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <title>The Dinner Experience — MINDJSET</title>
+  <style>
+    *{box-sizing:border-box}
+    :root{color-scheme:dark;--muted:#c0b9b1;--line:#39332e;--accent:#d1bda5}
+    [hidden]{display:none!important}
+    body{margin:0;background:#080808;color:#f8f6f2;font:15px/1.5 Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100dvh;padding:24px 18px 48px;display:grid;place-items:center}
+    main{width:min(100%,940px)}
+    .back{display:inline-flex;align-items:center;min-height:44px;color:#d4cec6;text-decoration:none;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+    .panel{display:grid;grid-template-columns:minmax(0, .87fr) minmax(0,1.13fr);overflow:hidden;border-radius:22px;background:#141210;box-shadow:0 24px 65px #0009}
+    .dinner-visual{position:relative;min-height:100%;isolation:isolate;overflow:hidden;background:#1a1713}
+    .dinner-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% center;z-index:-2}
+    .dinner-visual::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.48),transparent 58%);z-index:-1}
+    .panel-content{min-width:0;padding:clamp(26px,4.7vw,48px);}
+    .brand{font-weight:750;letter-spacing:.24em;font-size:12px;margin:0 0 26px}
+    .event{font-size:11px;letter-spacing:.15em;color:var(--accent);text-transform:uppercase;margin:0 0 9px}
+    h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(32px,5vw,47px);letter-spacing:-.035em;line-height:1.02;margin:0 0 28px;font-weight:400}
+    .intro{color:var(--muted);font-size:13px;margin:0 0 29px;max-width:32ch}
+    form{display:grid;gap:16px}
+    .name-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    label{display:block;color:#e8e2d9;font-size:11px;font-weight:550;letter-spacing:.04em;margin-bottom:7px}
+    input:not([type=checkbox]){width:100%;min-width:0;padding:13px 12px;min-height:51px;color:#fff;background:#1b1916;border:1px solid #454039;border-radius:8px;font:inherit;font-size:16px}
+    input::placeholder{color:#8e877e;font-size:14px}
+    :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+    input:focus{border-color:var(--accent)}
+    .check{display:flex;align-items:flex-start;gap:10px;font-size:12px;letter-spacing:0;color:var(--muted);font-weight:400;margin:4px 0}
+    .check input{accent-color:#c6a889;width:19px;height:19px;flex:none;margin:1px 0}
+    button{font:inherit;cursor:pointer;border:none}
+    .primary{min-height:53px;border-radius:8px;padding:14px 16px;background:#eee7dd;color:#17130f;font-size:11px;letter-spacing:.14em;font-weight:750;text-transform:uppercase;width:100%;transition:background .2s ease}
+    .primary:hover:not(:disabled){background:#fffaf1}
+    button:disabled{opacity:.42;cursor:not-allowed}
+    .text-link{color:#f1e2d4;text-decoration:underline;text-underline-offset:3px;font-size:inherit;background:none;padding:0;text-align:left}
+    details{font-size:12px;border-top:1px solid var(--line);padding-top:10px;color:var(--muted)}
+    summary{cursor:pointer;color:#e8dfd7;min-height:30px}
+    details p{margin:10px 0}
+    .message{color:#f1b6a8;font-size:13px;margin:0;overflow-wrap:anywhere}
+    .note{font-size:12px;color:var(--muted);margin:0;line-height:1.6}
+    .pass{border:1px solid #705e4d;border-radius:10px;padding:24px;margin-top:24px;background:linear-gradient(135deg,#211b14,#141210)}
+    .pass-label{font-size:10px;letter-spacing:.16em;color:var(--accent);text-transform:uppercase}
+    .code{font:650 clamp(25px,6vw,36px)/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere;letter-spacing:.07em;margin:8px 0;user-select:all}
+    .guest{margin-top:0;font-size:16px;overflow-wrap:anywhere}
+    .outline{width:100%;min-height:44px;background:transparent;color:#fff;border:1px solid #66574a;border-radius:8px;font-size:11px;letter-spacing:.12em;margin-top:12px}
+    .return{display:block;text-align:center;margin:16px 0 0;color:#c9c4c0;font-size:12px}
+    .assist{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+    @media(max-width:690px){main{width:min(100%,480px)}.panel{grid-template-columns:1fr;border-radius:16px}.dinner-visual{min-height:0;height:clamp(150px,43vw,210px)}.dinner-visual img{object-position:70% 58%}.panel-content{padding:25px 22px 30px}.brand{margin-bottom:20px}.intro{margin-bottom:24px}}
+    @media(max-width:390px){.name-fields{grid-template-columns:1fr}.panel-content{padding:22px 18px}.dinner-visual{height:158px}}
+    @media(prefers-reduced-motion:reduce){.primary{transition:none}}
+  </style>
+</head>
+<body>
+<main>
+  <a class="back" href="index.html#courmayeur-event">← &nbsp; MINDJSET</a>
+  <section class="panel">
+    <div class="dinner-visual" aria-hidden="true"><img src="dinner-courmayeur.webp" width="1440" height="811" alt=""></div>
+    <div class="panel-content">
+    <div id="dinner-heading"><div class="brand">MINDJSET.</div>
+    
+    <h1>The Dinner Experience</h1></div>
+    
+    <form id="dinner-form">
+      <div class="name-fields"><div><label for="first">First name</label><input id="first" autocomplete="given-name" required maxlength="60" placeholder="First name"></div>
+      <div><label for="last">Last name</label><input id="last" autocomplete="family-name" required maxlength="60" placeholder="Last name"></div></div>
+      <div><label for="phone">Phone number</label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="30" placeholder="+39 333 123 4567"></div>
+      <div><label for="email">Email address</label><input id="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" placeholder="you@example.com"></div>
+      <div>
+        <label class="check" for="notice"><input type="checkbox" id="notice" required><span>I have read the <button type="button" class="text-link" id="open-notice">privacy notice</button>.</span></label>
+        <details id="privacy">
+          <summary>Privacy notice / Informativa privacy</summary>
+          <p>Data controller / Titolare: <span id="controller">To be configured / da configurare.</span></p>
+          <p>Name, surname, phone number and email address are collected solely to manage dinner access requests, contact guests about the event and associate a unique request code. The details are necessary to process your request; they are not used for marketing through this form. Supabase provides database infrastructure. Access is restricted to authorised organisers. Google email services send your personal confirmation and internal guest-list notifications to authorised organisers. Proposed legal basis: steps at your request before an agreement (Art. 6(1)(b) GDPR).</p>
+          <p>Nome, cognome, telefono e indirizzo email sono utilizzati per gestire la richiesta di accesso alla cena, contattarti in relazione all'evento e associare un codice personale. Il conferimento è necessario per elaborare la richiesta. Nessun uso promozionale tramite questo modulo. Supabase è il fornitore dell'infrastruttura dati; l'accesso è riservato agli organizzatori autorizzati. I servizi email Google inviano la conferma personale e le notifiche interne con la lista ospiti agli organizzatori autorizzati. Base giuridica proposta: misure precontrattuali su richiesta (art. 6(1)(b) GDPR).</p>
+          <p>Retention / Conservazione: <span id="retention">To be configured / da configurare.</span></p>
+          <p>For access, rectification, erasure, restriction, portability or other applicable rights, contact the controller or mindjsetmusic@gmail.com. You can also lodge a complaint with the competent supervisory authority. / Per esercitare i diritti applicabili o presentare un reclamo, contatta il titolare o l'autorità di controllo competente.</p>
+        </details>
+      </div>
+      <div class="assist" aria-hidden="true"><label for="website">Website</label><input id="website" tabindex="-1" autocomplete="off"></div>
+      <p class="message" id="message" role="status" aria-live="polite" hidden></p>
+      <button class="primary" type="submit" id="submit" disabled>Confirm dinner access</button>
+      
+    </form>
+    <section id="success" tabindex="-1" hidden aria-live="polite">
+      <h2 style="font-size:25px;margin:0 0 20px">Registration successful.</h2>
+      <div class="pass" style="margin:0 0 20px;text-align:center"><div class="pass-label">Your personal code</div><div class="code" id="code"></div></div>
+      <p class="note">You’ll also receive your personal code by email. Show it at the venue entrance once your dinner access is confirmed.</p>
+    </section>
+    </div>
+  </section>
+</main>
+<script src="dinner-config.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const form=$('dinner-form'), submit=$('submit'), cfg=window.MINDJSET_DINNER||{};
+  const showError = text => { $('message').textContent=text; $('message').hidden=false; };
+  const ready = /^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(cfg.supabaseUrl||'') &&
+    /^sb_publishable_[A-Za-z0-9_-]+$/.test(cfg.publishableKey||'') &&
+    Boolean(cfg.controller?.trim() && cfg.retention?.trim() && cfg.privacyVersion==='courmayeur-2027-v1');
+  if(cfg.controller) $('controller').textContent=cfg.controller;
+  if(cfg.retention) $('retention').textContent=cfg.retention;
+  if(!ready) showError('Reservations are not open yet. Please check back soon.');
+  else submit.disabled=false;
+  $('open-notice').addEventListener('click',()=>{$('privacy').open=true;});
+  let pending=null, busy=false;
+  const normalizedPhone = raw => {
+    let v=raw.trim().replace(/[\s().-]/g,'');
+    if(v.startsWith('00')) v='+'+v.slice(2);
+    if(!v.startsWith('+')) v='+39'+v;
+    return /^\+[1-9][0-9]{7,14}$/.test(v)?v:null;
+  };
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    if(!ready||busy) return;
+    $('message').hidden=true;
+    const first=$('first').value.trim(),last=$('last').value.trim(),phone=normalizedPhone($('phone').value),email=$('email').value.trim().toLowerCase();
+    if(!first||!last||!phone||!email||!$('email').checkValidity()||!$('notice').checked){showError('Please enter your name, a valid phone number and email address, and read the privacy notice.');return;}
+    if($('website').value){showError('Unable to complete the request.');return;}
+    if(!window.crypto?.randomUUID){showError('Please open this page over HTTPS.');return;}
+    const signature=JSON.stringify([first,last,phone,email]);
+    if(!pending||pending.signature!==signature) pending={signature,id:crypto.randomUUID()};
+    busy=true; submit.disabled=true; submit.textContent='Sending…';
+    const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),15000);
+    try {
+      const response=await fetch(cfg.supabaseUrl+'/rest/v1/rpc/register_courmayeur_dinner',{
+        method:'POST',headers:{apikey:cfg.publishableKey,'Content-Type':'application/json'},
+        body:JSON.stringify({p_first:first,p_last:last,p_phone:phone,p_email:email,p_request_id:pending.id,p_privacy_version:cfg.privacyVersion,p_notice_read:true}),signal:controller.signal,cache:'no-store',credentials:'omit'
+      });
+      const result=await response.json();
+      if(!response.ok){showError('Unable to complete the request. Please try again or contact MINDJSET.');return;}
+      if(result.status==='duplicate'){showError('A request cannot be added for this phone number. If you already registered, contact MINDJSET for help.');return;}
+      if(result.status==='email_limit'){showError('This email address has reached the request limit. Contact MINDJSET for help.');return;}
+      if(result.status==='closed'){showError('Dinner requests are now closed.');return;}
+      if(result.status==='busy'){showError('Too many requests at the moment. Please try again in a minute.');return;}
+      if(result.status!=='ok'||!/^MJ[0-9]{4}$/.test(result.code||'')){showError('Unable to complete the request. Please check your details and try again.');return;}
+      $('code').textContent=result.code;
+      form.reset();form.hidden=true;$('dinner-heading').hidden=true;$('success').hidden=false;$('success').focus();pending=null;
+    } catch {showError('Connection interrupted. Please try again; your request will not be duplicated.');}
+    finally {clearTimeout(timeout);busy=false;submit.disabled=!ready;submit.textContent='Confirm dinner access';}
+  });
+})();
+</script>
+</body>
+</html>
